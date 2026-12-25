@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRM 人事管理系统 · 在线演示</title>
+<style>
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fa;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.wrap{max-width:640px;width:92%;background:#fff;border-radius:16px;padding:40px 36px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+h1{font-size:24px;margin:0 0 6px}
+.sub{color:#666;font-size:14px;margin-bottom:28px}
+a.btn{display:block;padding:18px 20px;border-radius:12px;text-decoration:none;color:#fff;font-size:17px;margin-bottom:14px;text-align:center}
+.c{background:linear-gradient(135deg,#2f7cf6,#2456c9)}
+.a{background:linear-gradient(135deg,#22a06b,#177245)}
+.off{background:#b9c2cc;pointer-events:none}
+.note{font-size:13px;color:#888;line-height:1.8;margin-top:18px}
+#st{font-size:13px;color:#22a06b;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>HRM 人事管理系统</h1>
+<div class="sub">Spring Boot + MyBatis + Vue3 · 员工门户 / 管理后台 双端在线演示</div>
+<div id="st">正在检测演示环境…</div>
+<a id="bc" class="btn c off" href="#">员工门户（前台）</a>
+<a id="ba" class="btn a off" href="#">管理后台（后台）</a>
+<div class="note">
+管理端演示账号：admin / admin123<br>
+员工端账号：与项目组本地演示账号一致（入职建档后注册的员工账号）<br>
+演示环境为免费云额度，闲置一段时间后会休眠；若按钮置灰请稍后刷新或联系项目负责人唤醒。
+</div>
+</div>
+<script>
+fetch('live.json?ts=' + Date.now()).then(r => r.json()).then(d => {
+  var st = document.getElementById('st');
+  if (d && d.client && d.admin) {
+    var bc = document.getElementById('bc'), ba = document.getElementById('ba');
+    bc.href = d.client + '/pages/login.html'; bc.classList.remove('off');
+    ba.href = d.admin + '/pages/login.html'; ba.classList.remove('off');
+    st.textContent = '演示环境在线 · 地址更新于 ' + (d.updated || '');
+  } else {
+    st.textContent = '演示环境休眠中，请稍后刷新或联系项目负责人唤醒。';
+    st.style.color = '#c98a2b';
+  }
+}).catch(() => { document.getElementById('st').textContent = '演示状态获取失败，请稍后刷新。'; });
+</script>
+</body>
+</html>
